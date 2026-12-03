@@ -1,0 +1,13 @@
+[package]
+name = "mtw-convert"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Demo CLI: convert Minitab MTW/MPJ/MTP worksheets to CSV (uses the mtw library)"
+
+[dependencies]
+mtw = { path = "../mtw" }
+
+[[bin]]
+name = "mtw-convert"
+path = "src/main.rs"

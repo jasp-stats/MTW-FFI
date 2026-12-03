@@ -1,0 +1,13 @@
+[workspace]
+resolver = "2"
+members = ["crates/mtw", "crates/mtw-convert", "crates/mtw-ffi"]
+
+[workspace.package]
+edition = "2021"
+version = "1.0.0"
+license = "AGPL-3.0-or-later"
+repository = "https://github.com/jasp-stats/MTW-FFI"
+
+[profile.release]
+opt-level = 3
+debug = false

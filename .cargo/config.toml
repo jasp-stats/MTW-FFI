@@ -1,0 +1,6 @@
+# Windows MSVC: statically link the CRT (/MT) so the produced mtw_ffi.lib has
+# no runtime DLL dependency (VCRUNTIME140.dll etc.) — the artifact must be
+# droppable into any consumer build (e.g. JASP) without redistributable wiring.
+# (No [build] target section is needed for the other platforms.)
+[target.x86_64-pc-windows-msvc]
+rustflags = ["-C", "target-feature=+crt-static"]

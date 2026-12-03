@@ -1,0 +1,17 @@
+[package]
+name = "mtw-ffi"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "C-ABI surface for the mtw Minitab worksheet reader (JASP importer)"
+
+[lib]
+name = "mtw_ffi"
+crate-type = ["cdylib", "staticlib", "rlib"]
+
+[dependencies]
+mtw = { path = "../mtw" }
+
+[dev-dependencies]
+cbindgen = "0.29"

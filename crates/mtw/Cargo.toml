@@ -1,0 +1,13 @@
+[package]
+name = "mtw"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Clean-room reader for Minitab MTW/MPJ/MTP worksheets (LZH + inner-CFB record layer, legacy MTB12/13, portable text format)"
+keywords = ["minitab", "mtw", "mpj", "mtp", "lzh"]
+categories = ["parser-implementations"]
+
+[dependencies]
+# CFBF (OLE2 compound file) stream extraction. Note: pulls icu_casemap + uuid
+# (case-insensitive path lookup).
+cfb = "0.11"
