@@ -21,8 +21,11 @@ pub fn cfb_streams(bytes: &[u8]) -> Result<BTreeMap<String, Vec<u8>>> {
         if !entry.is_stream() {
             continue;
         }
-        // crate paths start with '/'; strip it for uniform keys.
-        let path = entry.path().to_string_lossy().to_string();
+        // crate paths start with '/'; strip it for uniform keys. The join
+        // separator is the platform's (a Windows build yields
+        // `\Compressed\Data`), so normalize to '/' as well — the lookups
+        // below (and the FFI metadata) always use '/'.
+        let path = entry.path().to_string_lossy().replace('\\', "/");
         let path = path.strip_prefix('/').unwrap_or(&path).to_string();
         let mut buf = Vec::with_capacity(entry.len().min(64 * 1024 * 1024) as usize);
         cfb.open_stream(entry.path())
@@ -48,7 +51,7 @@ pub fn cfb_streams_from_reader<R: Read + Seek>(reader: R) -> Result<BTreeMap<Str
         if !entry.is_stream() {
             continue;
         }
-        let path = entry.path().to_string_lossy().to_string();
+        let path = entry.path().to_string_lossy().replace('\\', "/");
         let path = path.strip_prefix('/').unwrap_or(&path).to_string();
         let mut buf = Vec::new();
         cfb.open_stream(entry.path())

@@ -232,6 +232,21 @@ char *mtw_column_name(const struct MtwDoc *doc, int32_t sheet, int32_t col);
 int32_t mtw_column_kind(const struct MtwDoc *doc, int32_t sheet, int32_t col);
 
 /**
+ * The column's declared data type, from the raw `column_type` metadata field
+ * of the column record (modern-era MTW/MPJ only): 0 = empty/placeholder,
+ * 1 = numeric, 2 = date, 3 = text. A date column stores f64 day serials on
+ * the Excel-compatible epoch (serial 1 = 1900-01-01; serial 25569 =
+ * 1970-01-01; verified against sample files: 37622 = 2003-01-01 monthly,
+ * 38718 = 2006-01-01 weekly), with datetimes carrying the time as the
+ * fractional day part. -1 when the column carries no such field (legacy-era
+ * MTB12/13, MTP, `<unparsed>` columns) — an absence, not an error
+ * (`mtw_last_error_code()` stays `MTW_OK`). Note this is the file's own type
+ * opinion, distinct from `mtw_column_kind` (the storage kind: date columns
+ * store numerically).
+ */
+int32_t mtw_column_data_type(const struct MtwDoc *doc, int32_t sheet, int32_t col);
+
+/**
  * Logical row span of the column: `max(mtw_row_count(sheet),
  * stored_count)`. Equals `mtw_row_count(sheet)` for every well-formed file
  * (columns never outgrow the declared sheet height there); a column longer

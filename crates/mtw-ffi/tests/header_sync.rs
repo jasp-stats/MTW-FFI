@@ -37,8 +37,13 @@ fn committed_header_is_current() {
     }
     let committed = std::fs::read_to_string(&header_path)
         .unwrap_or_else(|e| panic!("mtw.h missing (run MTW_WRITE_HEADER=1 cargo test -p mtw-ffi --test header_sync): {e}"));
+    //Line endings are not part of the header contract: a Windows checkout (core.autocrlf)
+    //materializes the committed copy with CRLF while cbindgen writes LF. Compare normalized,
+    //so a Windows working copy does not read as header drift.
+    let normalize = |s: &str| s.replace("\r\n", "\n");
     assert_eq!(
-        committed, generated,
+        normalize(&committed),
+        normalize(&generated),
         "committed mtw.h is stale — regenerate with MTW_WRITE_HEADER=1 cargo test -p mtw-ffi --test header_sync"
     );
 }

@@ -1,0 +1,12 @@
+# Normalize line endings: sources are LF everywhere (the header_sync drift-guard
+# compares the committed mtw.h against what cbindgen generates, which is LF — a
+# CRLF-materialized checkout must not read as drift).
+* text=auto
+*.rs text eol=lf
+*.h text eol=lf
+*.toml text eol=lf
+*.md text eol=lf
+# The binary Minitab fixtures must never be line-ending-mangled.
+*.mtw binary
+*.mpj binary
+*.mtp binary
